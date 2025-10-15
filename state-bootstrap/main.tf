@@ -51,16 +51,3 @@ resource "aws_s3_bucket_policy" "tf_state" {
   policy = data.aws_iam_policy_document.tf_state_bucket_policy.json
 }
 
-# DynamoDB table for state locking
-resource "aws_dynamodb_table" "tf_lock" {
-  name         = var.lock_table_name
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-
-  attribute {
-    type = "S"
-    name = "LockID"
-  }
-
-  server_side_encryption { enabled = true }
-}

@@ -19,6 +19,7 @@ variable "environment" {
 variable "lambda_zip_path" {
   type        = string
   description = "Path to the built Lambda zip (e.g., ./lambda/ingest.zip)"
+  default     = "../lambda/ingest.zip"
 }
 
 variable "lambda_runtime" {
